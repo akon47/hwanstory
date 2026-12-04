@@ -32,6 +32,15 @@ export function formatDateTime(value: Date | string | number | null | undefined)
   return dayjs(value).format('YYYY년 M월 D일 HH:mm');
 }
 
+// 짧은 날짜·시각: 올해면 "12월 5일 01:16", 아니면 "2025.12.05 01:16" (관리자 목록처럼 정확한 시각이 필요한 곳)
+export function formatShortDateTime(value: Date | string | number | null | undefined): string {
+  if (!value) {
+    return '';
+  }
+  const date = dayjs(value);
+  return date.format(date.year() === dayjs().year() ? 'M월 D일 HH:mm' : 'YYYY.MM.DD HH:mm');
+}
+
 export function formatDate(value: Date | string | number | null | undefined): string {
   if (!value) {
     return '';

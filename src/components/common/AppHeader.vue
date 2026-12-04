@@ -31,7 +31,7 @@
         </template>
         <template v-else>
           <router-link class="btn btn-ghost signin-button" to="/signin">로그인</router-link>
-          <router-link class="btn" to="/signup">시작하기</router-link>
+          <router-link class="btn signup-button" to="/signup">시작하기</router-link>
         </template>
       </div>
     </div>
@@ -216,8 +216,11 @@ export default defineComponent({
     display: none;
   }
 
-  .signin-button {
-    display: none;
+  .signin-button,
+  .signup-button {
+    height: 34px;
+    padding: 0 var(--s-3);
+    margin-left: 0;
   }
 }
 </style>

@@ -29,7 +29,7 @@
             <th>회원</th>
             <th>이메일</th>
             <th>역할</th>
-            <th>가입일</th>
+            <th>가입 시각</th>
             <th>상태</th>
             <th class="right">관리</th>
           </tr>
@@ -50,20 +50,22 @@
             <td>
               <span v-for="role in displayRoles(account.roles)" :key="role" class="badge" :class="{ 'badge-accent': role === 'ADMIN' }">{{ role }}</span>
             </td>
-            <td class="small num">{{ formatDate(account.createdAt) }}</td>
+            <td class="small num">{{ formatShortDateTime(account.createdAt) }}</td>
             <td>
               <span class="badge" :class="account.deleted ? 'badge-danger' : 'badge-success'">{{ account.deleted ? '정지' : '활성' }}</span>
             </td>
-            <td class="right actions">
-              <button v-if="!account.deleted && !isAdminRole(account)" class="btn btn-danger-ghost btn-sm" type="button"
-                      :disabled="isLoading" @click="disable(account)">정지</button>
-              <button v-else-if="account.deleted" class="btn btn-secondary btn-sm" type="button"
-                      :disabled="isLoading" @click="restore(account)">정지 해제</button>
-              <button v-if="!account.deleted && !isAdminRole(account)" class="btn btn-ghost btn-sm" type="button"
-                      :disabled="isLoading" @click="setAdmin(account, true)">관리자 지정</button>
-              <button v-else-if="isAdminRole(account) && !isMe(account)" class="btn btn-ghost btn-sm" type="button"
-                      :disabled="isLoading" @click="setAdmin(account, false)">관리자 해제</button>
-              <span v-else-if="isMe(account)" class="subtle small">나</span>
+            <td class="right">
+              <div class="actions">
+                <button v-if="!account.deleted && !isAdminRole(account)" class="btn btn-danger-ghost btn-sm" type="button"
+                        :disabled="isLoading" @click="disable(account)">정지</button>
+                <button v-else-if="account.deleted" class="btn btn-secondary btn-sm" type="button"
+                        :disabled="isLoading" @click="restore(account)">정지 해제</button>
+                <button v-if="!account.deleted && !isAdminRole(account)" class="btn btn-ghost btn-sm" type="button"
+                        :disabled="isLoading" @click="setAdmin(account, true)">관리자 지정</button>
+                <button v-else-if="isAdminRole(account) && !isMe(account)" class="btn btn-ghost btn-sm" type="button"
+                        :disabled="isLoading" @click="setAdmin(account, false)">관리자 해제</button>
+                <span v-else-if="isMe(account)" class="subtle small">나</span>
+              </div>
             </td>
           </tr>
           <tr v-if="!isLoading && filteredAccounts.length === 0">
@@ -90,7 +92,7 @@ import LoadingSpinner from '@/components/common/LoadingSpinner.vue';
 import AppIcon from '@/components/common/AppIcon.vue';
 import store from '@/store';
 import { confirmDialog, toast } from '@/utils/dialog';
-import { formatDate } from '@/utils/format';
+import { formatShortDateTime } from '@/utils/format';
 
 export default defineComponent({
   name: 'AdminMembersView',
@@ -117,7 +119,7 @@ export default defineComponent({
     },
   },
   methods: {
-    formatDate,
+    formatShortDateTime,
     isAdminRole(account: AdminAccountDto): boolean {
       return account.roles.includes('ROLE_ADMIN');
     },
@@ -330,6 +332,7 @@ export default defineComponent({
 .actions {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
   gap: 4px;
 }
 

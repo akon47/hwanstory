@@ -102,7 +102,7 @@
         <ul class="recent-list">
           <li v-for="member in dashboard.recentMembers" :key="member.id">
             <router-link class="recent-title" :to="`/${member.blogId}`">{{ member.name }} <span class="subtle">{{ member.blogId }}</span></router-link>
-            <span class="recent-meta">{{ member.email }} · {{ ago(member.createdAt) }}</span>
+            <span class="recent-meta">{{ member.email }} · <span :title="ago(member.createdAt)">{{ at(member.createdAt) }}</span></span>
           </li>
           <li v-if="dashboard.recentMembers.length === 0" class="empty">아직 회원이 없습니다.</li>
         </ul>
@@ -121,7 +121,7 @@ import { HttpApiError } from '@/api/common/httpApiClient';
 import LoadingSpinner from '@/components/common/LoadingSpinner.vue';
 import AdminInsights from '@/components/admin/AdminInsights.vue';
 import { toast } from '@/utils/dialog';
-import { formatCount, formatRelativeDate } from '@/utils/format';
+import { formatCount, formatRelativeDate, formatShortDateTime } from '@/utils/format';
 
 const OPEN_TYPE_LABELS: Record<string, string> = { PUBLIC: '공개', PRIVATE: '비공개', DRAFT: '임시저장', SCHEDULED: '예약' };
 
@@ -143,6 +143,7 @@ export default defineComponent({
   methods: {
     n: formatCount,
     ago: formatRelativeDate,
+    at: formatShortDateTime,
     openTypeLabel(type: string): string {
       return OPEN_TYPE_LABELS[type] ?? type;
     },
