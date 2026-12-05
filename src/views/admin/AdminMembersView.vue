@@ -44,7 +44,7 @@
                   <span class="member-id subtle">{{ account.blogId }}</span>
                 </span>
               </router-link>
-              <router-link class="small" :to="`/admin/members/${account.id}`">활동 보기</router-link>
+              <router-link class="activity-link" :to="`/admin/members/${account.id}`">활동 보기</router-link>
             </td>
             <td class="mono small">{{ account.email }}</td>
             <td>
@@ -305,6 +305,12 @@ export default defineComponent({
   align-items: center;
   gap: 10px;
   color: var(--text);
+}
+
+.activity-link {
+  display: block;
+  margin: 4px 0 0 42px;
+  font-size: var(--text-xs);
 }
 
 .member-avatar {
